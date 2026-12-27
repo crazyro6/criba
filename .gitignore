@@ -1,0 +1,4 @@
+/target
+*.exe
+# Capturas hechas con una foto ajena (CC BY-NC-SA)
+/*.png
