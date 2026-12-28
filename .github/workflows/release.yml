@@ -1,0 +1,19 @@
+# Al subir una etiqueta (git tag v0.2.0 && git push origin v0.2.0) compila y publica Criba.exe.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable --no-self-update
+      - run: cargo build --locked --profile dist
+      - run: |
+          Copy-Item target/dist/criba.exe Criba.exe
+          gh release create $env:GITHUB_REF_NAME Criba.exe --title "Criba $env:GITHUB_REF_NAME" --notes "Descarga Criba.exe y ábrelo. No necesita instalación. Windows 10 u 11, 64 bits."
+        env:
+          GH_TOKEN: ${{ github.token }}
